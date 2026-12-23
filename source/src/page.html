@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amirul Irfan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Amirul Irfan, Product Owner in Kuala Lumpur and founder of DaulatLabs. One long drawing you fall into: his work, his projects, his street and his microphone.">
+<meta name="theme-color" content="#0c1138">
+<link rel="canonical" href="https://amirulirfan.daulatlabs.com/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amirulirfan.daulatlabs.com/">
+<meta property="og:title" content="Amirul Irfan">
+<meta property="og:description" content="Product Owner in Kuala Lumpur and founder of DaulatLabs. One long drawing you fall into.">
+<meta property="og:image" content="https://amirulirfan.daulatlabs.com/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red and gold Malay moon kite flying in front of the moon, above a small planet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Mona+Sans:wdth,wght@75..125,200..900&amp;family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;display=swap">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#read" data-read>Skip the drawing and read the resume</a>
+<canvas id="art" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+
+<header id="bar">
+  <nav id="knots" aria-label="Chapters">
+    <button id="menu" type="button" aria-expanded="false" aria-controls="list"><span id="where">The sky</span></button>
+    <svg id="cord" aria-hidden="true" viewBox="0 0 20 300" preserveAspectRatio="none"><path d="M10 0C16 40 4 70 10 110S15 190 9 220S12 270 10 300" pathLength="100"/><path id="lit" d="M10 0C16 40 4 70 10 110S15 190 9 220S12 270 10 300" pathLength="100"/></svg>
+    <ol id="list">
+      <li><a href="#sky"><i></i><span>The sky</span></a></li>
+      <li><a href="#town"><i></i><span>The town</span></a></li>
+      <li><a href="#gate"><i></i><span>The gate</span></a></li>
+      <li><a href="#desk"><i></i><span>The desk</span></a></li>
+      <li><a href="#street"><i></i><span>The street</span></a></li>
+      <li><a href="#stage"><i></i><span>The stage</span></a></li>
+    </ol>
+  </nav>
+  <div class="tools">
+    <button id="motion" type="button" aria-pressed="true">Motion on</button>
+    <button id="readit" type="button" data-read>Just read it</button>
+  </div>
+</header>
+
+<main>
+<section id="sky" class="ch left" data-name="The sky"><div class="stick"><div class="txt">
+  <h1>Amirul <br>Irfan</h1>
+  <p class="lead">Product Owner in Kuala Lumpur. I find out what people need, write it down, and stay until it works.</p>
+  <ul class="doors">
+    <li><a class="door d1" href="#gate"><span class="leaves" aria-hidden="true"><b></b><b></b></span><span class="lab">I'm hiring</span></a></li>
+    <li><a class="door d2" href="#street"><span class="leaves" aria-hidden="true"><b></b><b></b></span><span class="lab">I run a business</span></a></li>
+    <li><a class="door d3" href="#stage"><span class="leaves" aria-hidden="true"><b></b><b></b></span><span class="lab">I'm just curious</span></a></li>
+  </ul>
+  <p class="hint">Scroll to fall in</p>
+</div></div></section>
+
+<section id="town" class="ch right" data-name="The town"><div class="stick"><div class="txt sheet">
+  <h2>By day, I look after doors</h2>
+  <p>I'm Product Owner at MAGNET Security &amp; Automation, Kuala Lumpur, since July 2026. I own the requirements and backlog for a cloud property and visitor platform, and for an on-premise access control system.</p>
+  <p>I lead two in-house developers and work with an outside development partner.</p>
+</div></div></section>
+
+<section id="gate" class="ch right" data-name="The gate"><div class="stick"><div class="txt ticket">
+  <h2>Follow one ticket</h2>
+  <p class="issue">A contractor's card stopped working at 6 pm.</p>
+  <ol class="plain">
+    <li><b>Ask.</b> "Was it meant to stop at 6?"</li>
+    <li><b>Write it down.</b> As a contractor, I can leave until 6:30 pm, so that I'm not stuck inside. Check: green at 5:59, green at 6:00, red at 6:30.</li>
+    <li><b>Test it.</b> Tap the card at all three times.</li>
+    <li><b>Release.</b> At work I introduced release versioning, a release channel, and automated tests before each release.</li>
+  </ol>
+  <div id="tk" hidden></div>
+  <p class="small">The ticket is made up. The steps are how I work.</p>
+</div></div></section>
+
+<section id="desk" class="ch left" data-name="The desk"><div class="stick"><div class="txt book">
+  <h2>Things that got me here</h2>
+  <p>Tap anything on the desk, or pick it from this page.</p>
+  <ul class="things" data-group="desk">
+    <li><button type="button">Trophy</button><p>First Place, National Consumer Intellectual Challenge 2024.</p></li>
+    <li><button type="button">Certificate</button><p>BSc Computer Science (Computer Networks &amp; Security), UTM, 2025. Diploma in Computer Science, UTM, 2022. CompTIA Data+.</p></li>
+    <li><button type="button">Little van</button><p>UTM Transporter, a ride-booking platform I built in 2024.</p></li>
+    <li><button type="button">Books</button><p>A PDPA self-assessment tool. My final year project, 2024.</p></li>
+    <li><button type="button">Binders</button><p>An admin system used by 50+ UTM staff.</p></li>
+    <li><button type="button">Toolbox</button><p>A Windows toolkit that collects support diagnostics.</p></li>
+    <li><button type="button">Old passes</button><p>Software Support Engineer, MAGNET, Jul 2025 to Jun 2026. Process &amp; Systems Analyst intern, SLB, Sep 2024 to Mar 2025. IT Support intern, CTC Global, Dec 2021 to Apr 2022.</p></li>
+    <li><button type="button">Racket</button><p>Badminton, football, cycling, taekwondo. The racket is not for flies.</p></li>
+    <li><button type="button">Kopi</button><p>Kopi. Do not move.</p></li>
+    <li><button type="button">Tape player</button><p>Hafiz Suip, Anuar Zain, Akim. Side A is nearly worn through.</p></li>
+  </ul>
+</div></div></section>
+
+<section id="street" class="ch right" data-name="The street"><div class="stick"><div class="txt cloth">
+  <h2>DaulatLabs</h2>
+  <p class="lead">The operating layer for how you work.</p>
+  <p class="ask">I founded it. What do you run?</p>
+  <ul class="things picks" data-group="street">
+    <li><button type="button">Shop or restaurant</button><p><b>Santaka</b> keeps your orders, sales and customers, for any kind of business.</p></li>
+    <li><button type="button">Homes or offices</button><p><b>Rumika</b> looks after visitors, facilities and notices. Rumika and Rumika Sentry are on Google Play.</p></li>
+    <li><button type="button">I need a website</button><p><b>Studio</b> makes websites and does the design.</p></li>
+    <li><button type="button">I'm planning an event</button><p><b>Restu</b> makes digital invitations for any occasion.</p></li>
+  </ul>
+  <p><a class="out" href="https://www.daulatlabs.com/" target="_blank" rel="noopener">Visit DaulatLabs</a></p>
+</div></div></section>
+
+<section id="stage" class="ch left" data-name="The stage"><div class="stick"><div class="txt house">
+  <h2>After hours, I sing</h2>
+  <p>One cover a month, one in Malay, then one in English. I also wrote a song, <cite lang="ms">Kau Pagar Bintangku</cite>. Friends call me Ipan.</p>
+  <div class="notes" id="notes" hidden>
+    <p id="nl">Six notes that can't clash. Tap a few.</p>
+    <div role="group" aria-labelledby="nl"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button></div>
+    <button id="mute" type="button" aria-pressed="false">Sound is on</button>
+  </div>
+</div></div></section>
+
+<section id="contact" class="ch left" data-name="The sky"><div class="stick"><div class="txt">
+  <h2>That's the whole way round</h2>
+  <p class="lead">Same sky, same kite, and now you know who's holding the string. Write to me.</p>
+  <p class="mail"><span id="addr">amirulirfan.utm@gmail.com</span></p>
+  <p class="row"><button id="copy" type="button">Copy the address</button> <a href="mailto:amirulirfan.utm@gmail.com">Write an email</a> <a href="https://www.linkedin.com/in/amirulirfn" target="_blank" rel="noopener">LinkedIn</a></p>
+  <p class="row"><a id="again" href="#sky">Go round again</a></p>
+  <p id="said" class="small" role="status"></p>
+</div></div></section>
+</main>
+
+<dialog id="read" aria-labelledby="rn">
+  <article>
+    <header><h2 id="rn">Amirul Irfan</h2><button id="shut" type="button">Close</button></header>
+    <p>Product Owner, Kuala Lumpur<br><span class="sel">amirulirfan.utm@gmail.com</span><br><a href="https://www.linkedin.com/in/amirulirfn" target="_blank" rel="noopener">linkedin.com/in/amirulirfn</a></p>
+    <h3>Now</h3>
+    <h4>Product Owner, MAGNET Security &amp; Automation</h4><p class="when">July 2026 to now</p>
+    <ul>
+      <li>Own the requirements and backlog for a cloud property and visitor platform and an on-premise access control system.</li>
+      <li>Lead two in-house developers and work with an outside development partner.</li>
+      <li>Run UAT, release and training, including training for overseas dealers.</li>
+      <li>Introduced release versioning, a release channel, and automated tests before each release.</li>
+    </ul>
+    <h4>Founder, DaulatLabs</h4>
+    <p>Santaka for orders, sales and customers. Rumika for homes and offices, with Rumika and Rumika Sentry on Google Play. Studio for websites and design. Restu for digital invitations. <a href="https://www.daulatlabs.com/" target="_blank" rel="noopener">daulatlabs.com</a></p>
+    <h3>Before</h3>
+    <h4>Software Support Engineer, MAGNET</h4><p class="when">Jul 2025 to Jun 2026</p>
+    <h4>Process &amp; Systems Analyst intern, SLB</h4><p class="when">Sep 2024 to Mar 2025</p><p>Reviewed HR workflows and built Excel reports and dashboards.</p>
+    <h4>IT Support intern, CTC Global</h4><p class="when">Dec 2021 to Apr 2022</p>
+    <h3>Built</h3>
+    <ul><li>An admin system used by 50+ UTM staff</li><li>PDPA self-assessment tool, final year project, 2024</li><li>UTM Transporter, a ride-booking platform, 2024</li><li>A Windows toolkit that collects support diagnostics</li></ul>
+    <h3>Study</h3>
+    <ul><li>BSc Computer Science (Computer Networks &amp; Security), UTM, 2025</li><li>Diploma in Computer Science, UTM, 2022</li><li>CompTIA Data+</li><li>First Place, National Consumer Intellectual Challenge 2024</li></ul>
+    <h3>Skills</h3>
+    <p>User stories, acceptance criteria, backlog, UAT, release coordination. SQL Server, MySQL, Power BI, Excel, Python, Power Apps. Jira, Azure DevOps, Git.</p>
+  </article>
+</dialog>
+<script id="code">/*JS*/</script>
+</body>
+</html>

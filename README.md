@@ -1,9 +1,10 @@
 # Portfolio
 
-Amirul Irfan's personal landing page: a small 3D street in Kuala Lumpur where each shop runs a mini demo of a DaulatLabs system.
+Amirul Irfan's personal site: one continuous drawing you fall into. Scrolling zooms from a kite in the night sky to a rooftop, an office gate, a desk, the DaulatLabs street and a stage, and back out into the same sky.
 
-It is one static file, `index.html`. three.js (r128) loads from cdnjs. There is no build step.
-
-- Live: https://ipan.daulatlabs.com
+- Live: https://amirulirfan.daulatlabs.com
+- `index.html` is the built page. Don't edit it by hand.
+- `source/` holds the drawing code, text and styles. To rebuild: `cd source && npm install && npm run build`.
+- Everything is drawn with Canvas 2D. There is no 3D engine. Without canvas or scripts, the page is plain readable text.
+- `source/src/plates.js` pre-draws the zoom frames in a background worker, so flights stay smooth.
 - Older versions are in `archive/`.
-- To run it locally, open `index.html` in a browser.

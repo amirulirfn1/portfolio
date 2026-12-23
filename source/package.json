@@ -1,0 +1,7 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "render": "node render.mjs" },
+  "devDependencies": { "@napi-rs/canvas": "^1.2.1", "esbuild": "^0.28.2" }
+}
