@@ -76,17 +76,26 @@ function start() {
     if (intro < 1) { intro = Math.min(1, intro + dt * 2.5); }
     const moving = Math.abs(z - shownZ) > 1e-6 && shownZ >= 0, first = shownZ < 0; if (moving) dir = z > shownZ ? 1 : -1;
     if (moving) stillFor = 0; else stillFor += dt; const still = !motion || stillFor > .14; if (motion) T += dt;
-    const plates = !still && film.ready(z, st) && (moving || mode === 1); if (!plates && moving && rest && q < 1 && mode === 0) { rest = false; res(); } else if (!moving && !rest && stillFor > .3 && slow < 4) { rest = true; res(); }
-    if (plates !== (mode === 1) && shownZ >= 0) { if (motion) hold(shownZ); mode = plates ? 1 : 0; dirty = true; }
+    const plates = !still && film.ready(z, st) && (moving || mode === 1), lower = moving && rest && q < 1 && (plates || mode === 0), sharp = !moving && !rest && stillFor > .3 && slow < 4;
+    if (plates !== (mode === 1) && shownZ >= 0) { if (motion && q === 1) hold(shownZ); mode = plates ? 1 : 0; dirty = true; }
+    if (lower) { rest = false; res(); } else if (sharp) { rest = true; res(); }
+    pace(dt, moving, now);
     fades(z); if (moving || first) mark();
-    const due = motion && now - lastDraw > (slow > 2 ? 90 : 31); if (sa > 0) { sa = Math.max(0, sa - dt / .24); dirty = true; }
+    const due = motion && now - lastDraw > (slow > 2 ? Math.max(90, amb) : amb); if (sa > 0) { sa = Math.max(0, sa - dt / .24); dirty = true; }
     if (!(moving || dirty || busy && now - lastDraw > 14 || due || (still && !wasStill))) return;
     const t0 = performance.now(); if (mode) film.draw(ctx, z, eng.dpr); else eng.render(ctx, z, T, st, { still, dir }); if (sa > 0 && scam) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = sa * sa * (3 - 2 * sa); film.W = W; film.H = H; film.put(ctx, snap, scam, eng.cam(z), eng.dpr); ctx.globalAlpha = 1; } const ms = performance.now() - t0; shownZ = z; if (still && !wasStill) { const c = Math.round(z) % 6; eng.trim([c, (c + 1) % 6]); } dirty = sa > 0; wasStill = still; lastDraw = now;
     if (still && !busy && !dirty) { const k = [1, 2, 3, 4].map(a => film.key(a, st)).join(); if (k !== fk) { if (fk) film.ask(z, T, st); fk = k; } }
     // keep it smooth on slow machines: drop pixels first, then ambient frames
     if (moving && !mode) { avg = avg * .92 + Math.max(ms, dt * 1000 * .8) * .08; if (avg > 27 && now - tuned > 1600 && q > .56) { q *= .82; slow++; tuned = now; avg = 14; rest = false; res(); } } 
   }
-  let wasStill = false, avg = 12, tuned = 0, pend = false;
+  let wasStill = false, avg = 12, tuned = 0;
+  // no graphics chip? give up pixels while flying, then ambient frames at rest, then the film grain
+  let mv = 12, rs = 12, amb = 31, lastMove = false;
+  function pace(dt, moving, now) {
+    if (moving !== lastMove) { lastMove = moving; mv = rs = 12; return; } const f = dt * 1000; if (moving) mv += (f - mv) * .2; else rs += (f - rs) * .08;
+    if (moving && mode && mv > 27 && q > .45 && now - tuned > 160) { q *= .7; tuned = now; mv = 14; rest = false; res(); }
+    if (!moving && rs > 27 && amb < 220) { amb *= 1.6; rs = 14; } if ((q < 1 || amb > 60) && !root.classList.contains('light')) root.classList.add('light');
+  }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   document.addEventListener('visibilitychange', () => { last = 0; if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else kick(); });
   let rt = 0; const re = () => { clearTimeout(rt); rt = setTimeout(() => { const i = Math.round(zt), at = Math.abs(zt - i) < .06, off = (window.scrollY || 0) - top[i]; size(); if (at && Math.abs((window.scrollY || 0) - top[i] - off) > 2) window.scrollTo(0, top[i] + clamp(off, 0, end[i] - top[i])); }, 120); };

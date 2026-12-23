@@ -2,7 +2,9 @@
 // doubling of the zoom, ahead of time, in a worker. A moving frame is then three image copies and no line work.
 import { Engine } from './engine.js'; import { scenes, initial } from './scenes/index.js'; import { clamp } from './kit.js';
 export function marks(eng) { // depths to bake, one per doubling
-  const out = []; for (let a = 0; a < eng.n; a++) { const r = eng.v[(a + 1) % eng.n].k / eng.ch[a].s / eng.v[a].k, m = Math.max(2, Math.round(Math.log2(r))); for (let i = 0; i < m; i++) out.push(a + i / m); } return out;
+  const out = []; for (let a = 0; a < eng.n; a++) { const r = eng.v[(a + 1) % eng.n].k / eng.ch[a].s / eng.v[a].k, m = Math.max(2, Math.round(Math.log2(r))); for (let i = 0; i < m; i++) out.push(a + i / m); }
+  out.push(eng.n - .06); // the last one is taken once the microphone's mesh has opened, so no mesh shows round the first sky
+  return out;
 }
 const soft = (w, h) => { const c = typeof OffscreenCanvas === 'undefined' ? Object.assign(document.createElement('canvas'), { width: w, height: h }) : new OffscreenCanvas(w, h); c.getContext('2d', { willReadFrequently: true }); return c; };
 export function feather(c, w, h) { // soft edges, so one plate melts into the bigger one under it
@@ -38,7 +40,8 @@ export class Film {
     const s = k / pk; c.drawImage(im, (X - x) * k * d, (Y - y) * k * d, this.W * s * d, this.H * s * d); return s;
   }
   draw(c, z, d) {
-    const V = this.eng.cam(z), [a, b, n] = this.spot(z); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.imageSmoothingQuality = 'medium';
-    this.put(c, this.got.get(this.zs[a]).im, this.cam[a], V, d); this.put(c, this.got.get(this.zs[b]).im, this.cam[b], V, d); const N = this.cam[n], s = N.a === V.a ? V.k / N.k : V.k * this.eng.ch[V.a].s / N.k; c.globalAlpha = clamp((Math.log2(s) + 1) / .55); if (c.globalAlpha > 0) this.put(c, this.got.get(this.zs[n]).im, N, V, d); c.globalAlpha = 1;
+    const V = this.eng.cam(z), [a, b, n] = this.spot(z); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.imageSmoothingQuality = 'low';
+    const B = this.cam[b], grown = V.a === B.a ? V.k / B.k : 9; if (grown < 1.26) this.put(c, this.got.get(this.zs[a]).im, this.cam[a], V, d); // once this plate's soft edges are off screen, the one under it can't be seen
+    this.put(c, this.got.get(this.zs[b]).im, B, V, d); const N = this.cam[n], s = N.a === V.a ? V.k / N.k : V.k * this.eng.ch[V.a].s / N.k; c.globalAlpha = clamp((Math.log2(s) + 1) / .55); if (c.globalAlpha > 0) this.put(c, this.got.get(this.zs[n]).im, N, V, d); c.globalAlpha = 1;
   }
 }
